@@ -54,6 +54,15 @@ class DatabaseSeeder extends Seeder
             ],
         ];
 
+        $productImages = [
+            'runner-pro-shoes' => url('images/products/runner-pro-shoes.svg'),
+            'street-classic-sneakers' => url('images/products/street-classic-sneakers.svg'),
+            'dry-fit-t-shirt' => url('images/products/dry-fit-t-shirt.svg'),
+            'training-hoodie' => url('images/products/training-hoodie.svg'),
+            'sport-water-bottle' => url('images/products/sport-water-bottle.svg'),
+            'gym-backpack' => url('images/products/gym-backpack.svg'),
+        ];
+
         foreach ($catalog as $categoryName => $products) {
             $category = Category::updateOrCreate(
                 ['slug' => Str::slug($categoryName)],
@@ -73,7 +82,7 @@ class DatabaseSeeder extends Seeder
                         'description' => $description,
                         'price' => $price,
                         'stock' => $stock,
-                        'image' => 'https://placehold.co/600x400?text='.urlencode($name),
+                        'image' => $productImages[Str::slug($name)] ?? null,
                         'is_active' => true,
                     ]
                 );

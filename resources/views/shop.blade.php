@@ -276,7 +276,7 @@
             </div>
             <div class="grid">
                 <article class="card product" v-for="product in products" :key="product.id">
-                    <img :src="product.image ? (String(product.image).startsWith('http') ? product.image : '/storage/' + product.image) : 'https://placehold.co/600x400?text=Product'" :alt="product.name">
+                    <img :src="productImage(product)" :alt="product.name">
                     <p class="pill">@{{ product.category?.name }}</p>
                     <h3>@{{ product.name }}</h3>
                     <p class="muted">@{{ product.description }}</p>
@@ -388,6 +388,15 @@ createApp({
         async loadProducts() {
             const { data } = await axios.get('/api/products', { params: this.filters });
             this.products = data.data;
+        },
+        productImage(product) {
+            const image = product?.image ? String(product.image) : '';
+
+            if (!image || image.includes('placehold.co')) {
+                return `https://picsum.photos/seed/${encodeURIComponent(product.slug || product.name || 'product')}/600/400`;
+            }
+
+            return image.startsWith('http') ? image : `/storage/${image}`;
         },
         saveAuth(data) {
             this.token = data.token;

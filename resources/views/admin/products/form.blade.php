@@ -24,7 +24,12 @@
         <div class="form-row"><label>Upload Image</label><input type="file" name="image_file" accept="image/*"></div>
         <div class="form-row"><label>Image URL</label><input name="image" value="{{ old('image', $product->image) }}"></div>
         @if($product->image)
-            <div class="form-row"><label>Current Image</label><div><img src="{{ str_starts_with($product->image, 'http') ? $product->image : asset('storage/'.$product->image) }}" alt="{{ $product->name }}" style="max-width:180px;border-radius:12px"></div></div>
+            @php
+                $productPreview = str_contains($product->image, 'placehold.co')
+                    ? 'https://picsum.photos/seed/'.urlencode($product->slug ?: $product->name).'/600/400'
+                    : (str_starts_with($product->image, 'http') ? $product->image : asset('storage/'.$product->image));
+            @endphp
+            <div class="form-row"><label>Current Image</label><div><img src="{{ $productPreview }}" alt="{{ $product->name }}" style="max-width:180px;border-radius:12px"></div></div>
         @endif
         <div class="form-row"><label><input type="checkbox" name="is_active" value="1" style="width:auto" @checked(old('is_active', $product->is_active ?? true))> Active</label></div>
         <button class="btn">Save</button>

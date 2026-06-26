@@ -6,19 +6,6 @@ import { useCatalogStore } from '../stores/catalog';
 
 const catalog = useCatalogStore();
 
-const productImages = [
-    '/images/products/runner-pro-shoes.svg',
-    '/images/products/dry-fit-t-shirt.svg',
-    '/images/products/sport-water-bottle.svg',
-    '/images/products/gym-backpack.svg',
-    '/images/products/training-hoodie.svg',
-    '/images/products/street-classic-sneakers.svg',
-];
-
-const getCategoryImage = (index) => {
-    return productImages[index % productImages.length];
-};
-
 onMounted(async () => {
     await Promise.all([
         catalog.loadCategories(),
@@ -42,23 +29,11 @@ onMounted(async () => {
                     </div>
                 </div>
                 <div class="card bg-white/10 p-6 backdrop-blur">
-                    <img class="rounded-[1.5rem] w-full h-64 object-cover" :src="'/images/products/runner-pro-shoes.svg'" alt="Sport gear">
+                    <img class="rounded-[1.5rem]" :src="'/images/sport-login-gear.svg'" alt="Sport gear">
                     <div class="mt-5 grid grid-cols-3 gap-3 text-center">
-                        <div class="rounded-2xl bg-white/10 p-4 flex flex-col items-center justify-center">
-                            <img class="w-8 h-8 mb-2" :src="'/images/products/dry-fit-t-shirt.svg'" alt="Categories">
-                            <strong class="block text-2xl">7</strong>
-                            <span class="text-xs font-bold text-slate-300">Categories</span>
-                        </div>
-                        <div class="rounded-2xl bg-white/10 p-4 flex flex-col items-center justify-center">
-                            <img class="w-8 h-8 mb-2" :src="'/images/products/sport-water-bottle.svg'" alt="Shopping">
-                            <strong class="block text-2xl">24/7</strong>
-                            <span class="text-xs font-bold text-slate-300">Shopping</span>
-                        </div>
-                        <div class="rounded-2xl bg-white/10 p-4 flex flex-col items-center justify-center">
-                            <img class="w-8 h-8 mb-2" :src="'/images/products/training-hoodie.svg'" alt="Checkout">
-                            <strong class="block text-2xl">Fast</strong>
-                            <span class="text-xs font-bold text-slate-300">Checkout</span>
-                        </div>
+                        <div class="rounded-2xl bg-white/10 p-4"><strong class="block text-2xl">7</strong><span class="text-xs font-bold text-slate-300">Categories</span></div>
+                        <div class="rounded-2xl bg-white/10 p-4"><strong class="block text-2xl">24/7</strong><span class="text-xs font-bold text-slate-300">Shopping</span></div>
+                        <div class="rounded-2xl bg-white/10 p-4"><strong class="block text-2xl">Fast</strong><span class="text-xs font-bold text-slate-300">Checkout</span></div>
                     </div>
                 </div>
             </div>
@@ -74,16 +49,12 @@ onMounted(async () => {
             </div>
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <RouterLink
-                    v-for="(category, index) in catalog.categories"
+                    v-for="category in catalog.categories"
                     :key="category.id"
                     class="card p-5 transition hover:-translate-y-1 hover:border-orange-200"
                     :to="{ name: 'products', query: { category_id: category.id } }"
                 >
-                    <img 
-                        class="w-16 h-16 object-contain mx-auto"
-                        :src="getCategoryImage(index)"
-                        :alt="category.name"
-                    >
+                    <span class="text-3xl">🏆</span>
                     <h3 class="mt-4 font-display text-xl font-black">{{ category.name }}</h3>
                     <p class="mt-2 text-sm text-slate-500">{{ category.products_count }} products ready to play.</p>
                 </RouterLink>

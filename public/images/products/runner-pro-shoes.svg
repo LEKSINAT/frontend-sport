@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#bfdbfe"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" rx="32" fill="url(#bg)"/>
+  <circle cx="470" cy="110" r="54" fill="#60a5fa" opacity=".25"/>
+  <circle cx="140" cy="290" r="80" fill="#2563eb" opacity=".12"/>
+  <text x="50%" y="42%" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#1e3a8a">Runner Pro Shoes</text>
+  <text x="50%" y="53%" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#1d4ed8">Sport footwear</text>
+</svg>

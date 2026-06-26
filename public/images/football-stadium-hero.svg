@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+  <title id="title">Football stadium hero</title>
+  <desc id="desc">A dark football stadium with green lights, pitch markings, football equipment, and energetic brush textures.</desc>
+  <defs>
+    <linearGradient id="night" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#020403"/>
+      <stop offset="54%" stop-color="#07110a"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+    <radialGradient id="light" cx="50%" cy="24%" r="62%">
+      <stop offset="0%" stop-color="#d9fff1" stop-opacity=".72"/>
+      <stop offset="36%" stop-color="#5ee12c" stop-opacity=".24"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pitch" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#173d19"/>
+      <stop offset="100%" stop-color="#071909"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="24" stdDeviation="18" flood-color="#000000" flood-opacity=".45"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="620" rx="34" fill="url(#night)"/>
+  <rect width="1200" height="620" rx="34" fill="url(#light)"/>
+  <path d="M0 255 C160 190 292 184 442 220 C558 248 660 252 776 216 C930 168 1058 184 1200 242 L1200 442 L0 442 Z" fill="#0b0e0c" opacity=".86"/>
+  <g opacity=".74">
+    <circle cx="128" cy="144" r="5" fill="#e5ffe0"/>
+    <circle cx="174" cy="126" r="4" fill="#e5ffe0"/>
+    <circle cx="220" cy="118" r="5" fill="#e5ffe0"/>
+    <circle cx="982" cy="118" r="5" fill="#e5ffe0"/>
+    <circle cx="1034" cy="130" r="4" fill="#e5ffe0"/>
+    <circle cx="1084" cy="152" r="5" fill="#e5ffe0"/>
+  </g>
+  <path d="M0 398 C210 350 390 368 600 384 C810 400 984 352 1200 390 L1200 620 L0 620 Z" fill="url(#pitch)"/>
+  <path d="M134 474 H1066" stroke="#ffffff" stroke-width="4" opacity=".22"/>
+  <path d="M600 394 V620" stroke="#ffffff" stroke-width="4" opacity=".18"/>
+  <circle cx="600" cy="496" r="112" fill="none" stroke="#ffffff" stroke-width="4" opacity=".18"/>
+  <path d="M0 532 C164 492 286 552 446 512 C640 464 760 562 946 506 C1044 476 1132 490 1200 512" fill="none" stroke="#68be35" stroke-width="28" stroke-linecap="round" opacity=".35"/>
+  <path d="M0 570 C172 524 320 588 498 548 C670 510 786 590 974 540 C1068 514 1140 524 1200 548" fill="none" stroke="#f5f5f5" stroke-width="13" stroke-linecap="round" opacity=".86"/>
+  <g filter="url(#shadow)">
+    <circle cx="825" cy="396" r="78" fill="#f8fafc"/>
+    <path d="M825 318 L855 356 L841 402 H809 L795 356 Z" fill="#111111"/>
+    <path d="M751 384 L795 356 M899 384 L855 356 M779 458 L809 402 M871 458 L841 402" stroke="#111111" stroke-width="13" stroke-linecap="round"/>
+    <path d="M775 332 C814 306 856 306 895 332" fill="none" stroke="#111111" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <g filter="url(#shadow)">
+    <path d="M382 274 C412 250 444 250 474 274 L512 308 C520 315 518 329 508 333 C446 358 376 354 304 326 C292 321 290 304 302 297 L382 274Z" fill="#0b0b0b"/>
+    <path d="M385 262 C426 242 459 246 494 282 L514 302 C456 318 388 316 318 294 L385 262Z" fill="#f8fafc"/>
+    <path d="M394 266 C432 266 464 276 494 300" stroke="#6fca2c" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <path d="M316 296 C384 326 452 328 512 302" stroke="#6fca2c" stroke-width="10" stroke-linecap="round" fill="none"/>
+  </g>
+  <g opacity=".7">
+    <path d="M96 482 L220 442" stroke="#64bd2d" stroke-width="10" stroke-linecap="round"/>
+    <path d="M930 284 L1110 238" stroke="#64bd2d" stroke-width="14" stroke-linecap="round"/>
+    <path d="M74 520 L274 462" stroke="#163f18" stroke-width="18" stroke-linecap="round"/>
+    <path d="M910 320 L1128 276" stroke="#163f18" stroke-width="18" stroke-linecap="round"/>
+  </g>
+</svg>

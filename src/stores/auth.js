@@ -13,6 +13,11 @@ export const useAuthStore = defineStore('auth', {
     }),
     getters: {
         isAuthenticated: (state) => Boolean(state.token),
+        googleAuthUrl: () => {
+            const base = import.meta.env.VITE_API_BASE_URL?.replace('/api', '') || 'http://localhost:8000';
+            return `${base}/auth/google`;
+        },
+        telegramConnected: (state) => Boolean(state.user?.telegram_chat_id),
     },
     actions: {
         bootstrap() {
@@ -79,6 +84,25 @@ export const useAuthStore = defineStore('auth', {
         async updatePassword(form) {
             await api.put('/change-password', form);
             useToastStore().push('Password updated.');
+        },
+        async telegramGenerateCode() {
+            const { data } = await api.post('/telegram/generate-code');
+            return data;
+        },
+        async telegramConnect(chatId) {
+            await api.post('/telegram/connect', { telegram_chat_id: chatId });
+            await this.fetchProfile();
+            useToastStore().push('Telegram connected successfully.');
+        },
+        async telegramDisconnect() {
+            await api.post('/telegram/disconnect');
+            this.user.telegram_chat_id = null;
+            localStorage.setItem(USER_KEY, JSON.stringify(this.user));
+            useToastStore().push('Telegram disconnected.');
+        },
+        async telegramStatus() {
+            const { data } = await api.get('/telegram/status');
+            return data;
         },
     },
 });

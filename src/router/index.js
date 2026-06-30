@@ -5,6 +5,7 @@ const routes = [
     { path: '/', name: 'home', component: () => import('../pages/HomePage.vue') },
     { path: '/products', name: 'products', component: () => import('../pages/ProductsPage.vue') },
     { path: '/products/:id', name: 'product.show', component: () => import('../pages/ProductDetailPage.vue'), props: true },
+    { path: '/auth/callback', name: 'auth.callback', component: () => import('../pages/AuthCallbackPage.vue') },
     { path: '/login', name: 'login', component: () => import('../pages/LoginPage.vue'), meta: { guest: true } },
     { path: '/register', name: 'register', component: () => import('../pages/RegisterPage.vue'), meta: { guest: true } },
     { path: '/wishlist', name: 'wishlist', component: () => import('../pages/WishlistPage.vue'), meta: { auth: true } },

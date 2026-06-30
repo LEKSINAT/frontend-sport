@@ -6,53 +6,92 @@
 @theme {
     --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
     --font-display: 'Poppins', ui-sans-serif, system-ui, sans-serif;
-    --color-sport-primary: #EF4444;
-    --color-sport-secondary: #111827;
-    --color-sport-bg: #F8FAFC;
+    --color-sport-primary: #FF6A00;
+    --color-sport-primary-light: #FF8C38;
+    --color-sport-secondary: #FFFFFF;
+    --color-sport-bg: #0F0F0F;
+    --color-sport-surface: #1A1A1A;
+    --color-sport-muted: #9CA3AF;
+    --color-sport-border: #2A2A2A;
+    --color-sport-glow: #FF6A00;
 }
 
 @layer base {
     body {
-        background: #F8FAFC;
-        color: #111827;
+        background: #0F0F0F;
+        color: #FFFFFF;
         font-family: var(--font-sans);
     }
 
     button, input, textarea, select {
         font: inherit;
     }
+
+    ::selection {
+        background: rgba(255, 106, 0, 0.3);
+        color: #fff;
+    }
+
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #0F0F0F;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #2A2A2A;
+        border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #FF6A00;
+    }
 }
 
 @layer components {
     .container-page {
-        @apply mx-auto w-[min(1180px,92vw)];
+        @apply mx-auto w-[min(1200px,92vw)];
     }
 
     .btn-primary {
-        @apply inline-flex items-center justify-center rounded-2xl bg-sport-primary px-5 py-3 font-extrabold text-white shadow-lg shadow-red-500/20 transition hover:-translate-y-0.5 hover:bg-red-600 disabled:cursor-not-allowed disabled:opacity-60;
+        @apply inline-flex items-center justify-center rounded-xl bg-sport-primary px-6 py-3.5 font-extrabold text-white shadow-lg shadow-orange-500/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-600 hover:shadow-orange-500/40 disabled:cursor-not-allowed disabled:opacity-60;
     }
 
     .btn-secondary {
-        @apply inline-flex items-center justify-center rounded-2xl bg-sport-secondary px-5 py-3 font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-slate-900 disabled:cursor-not-allowed disabled:opacity-60;
+        @apply inline-flex items-center justify-center rounded-xl border border-sport-border bg-transparent px-6 py-3.5 font-extrabold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-sport-primary hover:bg-sport-primary/10 disabled:cursor-not-allowed disabled:opacity-60;
     }
 
-    .btn-soft {
-        @apply inline-flex items-center justify-center rounded-2xl border border-slate-200 bg-white px-5 py-3 font-extrabold text-slate-900 shadow-sm transition hover:-translate-y-0.5 hover:border-red-200 hover:text-sport-primary disabled:cursor-not-allowed disabled:opacity-60;
+    .btn-ghost {
+        @apply inline-flex items-center justify-center rounded-xl px-5 py-3 font-extrabold text-sport-muted transition-all duration-300 hover:bg-white/5 hover:text-white disabled:cursor-not-allowed disabled:opacity-60;
     }
 
     .card {
-        @apply rounded-[2rem] border border-slate-200 bg-white shadow-xl shadow-slate-200/60;
+        @apply rounded-2xl border border-sport-border bg-sport-surface shadow-xl shadow-black/30;
+    }
+
+    .card-hover {
+        @apply rounded-2xl border border-sport-border bg-sport-surface shadow-xl shadow-black/30 transition-all duration-300 hover:-translate-y-1 hover:border-sport-primary/30 hover:shadow-orange-500/5;
     }
 
     .field {
-        @apply w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-sport-primary focus:ring-4 focus:ring-red-500/10 placeholder:text-slate-400;
+        @apply w-full rounded-xl border border-sport-border bg-sport-surface px-4 py-3.5 text-white outline-none transition placeholder:text-sport-muted focus:border-sport-primary focus:ring-4 focus:ring-orange-500/10;
     }
 
     .badge {
-        @apply inline-flex w-max items-center rounded-full bg-red-50 px-3 py-1 text-xs font-black uppercase tracking-wide text-sport-primary;
+        @apply inline-flex w-max items-center rounded-full bg-orange-500/10 px-3 py-1 text-xs font-black uppercase tracking-wider text-sport-primary;
     }
 
     .section-title {
-        @apply font-display text-3xl font-black tracking-tight text-sport-secondary md:text-4xl;
+        @apply font-display text-3xl font-black tracking-tight text-white md:text-5xl;
+    }
+
+    .section-subtitle {
+        @apply text-sport-muted text-sm font-bold uppercase tracking-[0.15em];
+    }
+
+    .text-gradient-orange {
+        @apply bg-gradient-to-r from-sport-primary to-sport-primary-light bg-clip-text text-transparent;
     }
 }

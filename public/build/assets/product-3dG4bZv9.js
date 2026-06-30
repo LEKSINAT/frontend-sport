@@ -1,0 +1,1 @@
+function r(t){const e=t?.image?String(t.image):"";return!e||e.includes("placehold.co")?"/images/sport-login-gear.svg":e.startsWith("http")?e:`/storage/${e}`}function i(t){return`$${Number(t||0).toFixed(2)}`}export{i as m,r as p};

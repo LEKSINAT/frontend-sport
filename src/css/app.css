@@ -1,0 +1,58 @@
+@import 'tailwindcss';
+
+@source '../**/*.vue';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    --color-sport-primary: #EF4444;
+    --color-sport-secondary: #111827;
+    --color-sport-bg: #F8FAFC;
+}
+
+@layer base {
+    body {
+        background: #F8FAFC;
+        color: #111827;
+        font-family: var(--font-sans);
+    }
+
+    button, input, textarea, select {
+        font: inherit;
+    }
+}
+
+@layer components {
+    .container-page {
+        @apply mx-auto w-[min(1180px,92vw)];
+    }
+
+    .btn-primary {
+        @apply inline-flex items-center justify-center rounded-2xl bg-sport-primary px-5 py-3 font-extrabold text-white shadow-lg shadow-red-500/20 transition hover:-translate-y-0.5 hover:bg-red-600 disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .btn-secondary {
+        @apply inline-flex items-center justify-center rounded-2xl bg-sport-secondary px-5 py-3 font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-slate-900 disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .btn-soft {
+        @apply inline-flex items-center justify-center rounded-2xl border border-slate-200 bg-white px-5 py-3 font-extrabold text-slate-900 shadow-sm transition hover:-translate-y-0.5 hover:border-red-200 hover:text-sport-primary disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .card {
+        @apply rounded-[2rem] border border-slate-200 bg-white shadow-xl shadow-slate-200/60;
+    }
+
+    .field {
+        @apply w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-sport-primary focus:ring-4 focus:ring-red-500/10 placeholder:text-slate-400;
+    }
+
+    .badge {
+        @apply inline-flex w-max items-center rounded-full bg-red-50 px-3 py-1 text-xs font-black uppercase tracking-wide text-sport-primary;
+    }
+
+    .section-title {
+        @apply font-display text-3xl font-black tracking-tight text-sport-secondary md:text-4xl;
+    }
+}
